@@ -4,13 +4,9 @@ class Solution {
         int l = 0, r = height.length - 1;
         while (l < r) {
             int lowest = Math.min(height[l], height[r]);
-            int capacity = Math.abs(l-r)*lowest;
-            max = Math.max(max, capacity);
-            if (height[l] > height[r]) {
-                r--;
-            } else {
-                l++;
-            }
+            max = Math.max(max, Math.abs(l-r)*lowest);
+            while (l < r && height[l] <= lowest) l++;
+            while (l < r && height[r] <= lowest) r--; 
         }
         return max;
     }
